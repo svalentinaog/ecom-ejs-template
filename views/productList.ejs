@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>E-commerce SENA - Evidencia 1</title>
+  <style>
+    .product-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      width: 200px;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Catálogo de Productos (Desde DB)</h1>
+  <div class="product-grid">
+    <% items.forEach(p=> { %>
+      <div class="card">
+        <img src="http://localhost:3000<%= p.mainImage %>" alt="<%= p.name.es %>" width="100%">
+
+        <h3>
+          <%= p.name.es %>
+        </h3>
+        <p class="price">$<%= p.price %>
+        </p>
+        <p>Rating: ⭐ <%= p.rating %>
+        </p>
+        <button>Ver detalle</button>
+      </div>
+      <% }) %>
+  </div>
+</body>
+
+</html>
